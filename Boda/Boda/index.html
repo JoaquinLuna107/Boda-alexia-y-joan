@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda - Joan & Alexia</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins', sans-serif;
+            background-color: #FAE588; /* Amarillo pastel seleccionado */
+            color:#2c2400;
+            overflow-x:hidden;
+            text-align:center;
+        }
+
+        /* OVERLAY */
+
+        .overlay{
+            position:fixed;
+            inset:0;
+            background:
+                linear-gradient(rgba(255,248,180,0.72), rgba(255,248,180,0.78)),
+                url('Boda1.jpeg') center/cover no-repeat;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            z-index:9999;
+
+            transition:opacity .8s ease, visibility .8s;
+        }
+
+        .overlay-content{
+            padding:45px;
+            border-radius:30px;
+            backdrop-filter:blur(8px);
+            background:rgba(255,255,255,0.15);
+            border:1px solid rgba(255,255,255,0.3);
+            animation:fadeIn 1.5s ease;
+            width:90%;
+            max-width:650px;
+        }
+
+        .intro{
+            letter-spacing:4px;
+            text-transform:uppercase;
+            font-size:1rem;
+            color:#4d3e00;
+            margin-bottom:15px;
+        }
+
+        .names{
+            font-family:'Great Vibes', cursive;
+            font-size:clamp(3rem, 10vw, 6rem);
+            color:#c79a00;
+            margin-bottom:15px;
+            text-shadow:0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .date{
+            font-size:1.3rem;
+            color:#3f3200;
+            margin-bottom:20px;
+        }
+
+        .frase{
+            font-style:italic;
+            color:#4f4200;
+            margin-bottom:35px;
+            font-size:1.1rem;
+        }
+
+        .btn-open{
+            padding:20px 60px;
+            border:2px solid #e5c158;
+            border-radius:50px;
+            cursor:pointer;
+            font-weight:700;
+            letter-spacing:2px;
+            text-transform:uppercase;
+            font-size:.95rem;
+            color:#3b2d00;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff8a6 0%,
+                    #ffe45c 45%,
+                    #ffc400 100%
+                );
+
+            box-shadow:
+                0 10px 30px rgba(255,193,7,.35);
+
+            transition:.35s;
+        }
+
+        .btn-open:hover{
+            transform:translateY(-4px) scale(1.03);
+            box-shadow:
+                0 15px 40px rgba(255,193,7,.45);
+        }
+
+        /* HEADER */
+
+        header{
+            height:100vh;
+
+            background:
+                linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)),
+                url('Boda2.jpeg') center/cover no-repeat;
+
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+
+            color:white;
+        }
+
+        header h1{
+            font-family:'Great Vibes', cursive;
+            font-size:clamp(4rem, 12vw, 7rem);
+            text-shadow:0 6px 25px rgba(0,0,0,.5);
+        }
+
+        header p{
+            margin-top:15px;
+            font-size:1.5rem;
+            letter-spacing:4px;
+        }
+
+        /* SECCIONES COMPARTIDAS CON FONDO BLANCO Y BORDE AESTHETIC */
+        .white-card {
+            background: white !important;
+            border-radius: 35px;
+            padding: 50px 30px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+            border: 2px solid #e5c158; /* Borde definido para las tarjetas */
+            max-width: 800px;
+            margin: auto;
+        }
+
+        section{
+            padding:60px 20px;
+            max-width:1000px;
+            margin:auto;
+        }
+
+        h2{
+            font-family:'Great Vibes', cursive;
+            font-size:3.5rem;
+            color:#b8860b;
+            margin-bottom:35px;
+        }
+
+        /* CALENDARIO */
+
+        .calendar-card{
+            max-width:380px;
+            margin:auto;
+            background:white;
+            border-radius:30px;
+            padding:35px;
+            border:2px solid #e5c158; /* Borde aesthetic unificado */
+
+            box-shadow:
+                0 15px 40px rgba(255,193,7,.12);
+        }
+
+        .calendar-header{
+            font-family:'Great Vibes', cursive;
+            font-size:2.5rem;
+            color:#b8860b;
+            margin-bottom:20px;
+        }
+
+        .calendar-grid{
+            display:grid;
+            grid-template-columns:repeat(7,1fr);
+            gap:10px;
+        }
+
+        .day-name{
+            font-weight:700;
+            color:#8d6e00;
+            font-size:.9rem;
+        }
+
+        .day{
+            padding:10px 0;
+            position:relative;
+            z-index:1;
+        }
+
+        .selected-day{
+            font-weight:bold;
+            color:#000;
+        }
+
+        .selected-day::after{
+            content:"❤";
+            position:absolute;
+            inset:0;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            font-size:2rem;
+            color:#ffd000;
+            opacity:.45;
+            z-index:-1;
+        }
+
+        /* TEXTO */
+
+        .invitation-text{
+            line-height:1.9;
+        }
+
+        .invitation-text strong{
+            color:#b8860b;
+            font-size:1.2rem;
+        }
+
+        /* CONTADOR PREMIUM */
+
+        .contador-romantico{
+            position:relative;
+            overflow:hidden;
+        }
+
+        .contador-titulo{
+            font-family:'Great Vibes', cursive;
+            font-size:4rem;
+            color:#a88c68;
+            margin-bottom:30px;
+            position:relative;
+            z-index:2;
+        }
+
+        .contador-numeros{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:10px;
+            position:relative;
+            z-index:2;
+        }
+
+        .tiempo{
+            min-width:110px;
+        }
+
+        .tiempo span{
+            display:block;
+            font-size:4.5rem;
+            font-weight:300;
+            color:#c48d68;
+            line-height:1;
+            letter-spacing:2px;
+        }
+
+        .tiempo small{
+            display:block;
+            margin-top:10px;
+            font-size:.75rem;
+            letter-spacing:2px;
+            color:#b9a28b;
+        }
+
+        .separador{
+            font-size:3rem;
+            color:#c48d68;
+            margin-top:-10px;
+        }
+
+        .flor{
+            position:absolute;
+            width:220px;
+            height:220px;
+            opacity:.13;
+            background-size:cover;
+            background-position:center;
+            border-radius:50%;
+            filter:blur(1px);
+        }
+
+        .flor-izq{
+            top:-40px;
+            left:-40px;
+            background-image:url('Boda1.jpeg');
+        }
+
+        .flor-der{
+            bottom:-40px;
+            right:-40px;
+            background-image:url('Boda2.jpeg');
+        }
+
+        /* VERSICULO */
+
+        .bible-verse p{
+            line-height:1.9;
+            font-style:italic;
+            margin-bottom:20px;
+        }
+
+        /* FLECHAS AFUERA DEL CARRUSEL */
+        .carousel-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .carousel-container {
+            position: relative;
+            flex-grow: 1;
+            max-width: 500px;
+            overflow: hidden;
+            border-radius: 20px;
+            border: 3px solid #e5c158; /* Borde unificado */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 400px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        /* Flechas con fondo amarillo claro #FAE588 y borde */
+        .carousel-btn {
+            background: #FAE588; 
+            color: #2c2400;
+            border: 2px solid #e5c158;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            flex-shrink: 0;
+        }
+
+        .carousel-btn:hover {
+            background: #ffffff;
+            color: #b8860b;
+            transform: scale(1.08);
+        }
+
+        /* CONFIRMACION Y UBICACIÓN */
+
+        .botones-wsp{
+            display:flex;
+            justify-content:center;
+            gap:15px;
+            flex-wrap:wrap;
+            margin-top:30px;
+        }
+
+        .btn-wsp{
+            text-decoration:none;
+            padding:15px 30px;
+            border-radius:50px;
+            background:#fff;
+            color:#7a5d00;
+            font-weight:700;
+            border: 2px solid #e5c158; /* Borde estético */
+            transition:.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        .btn-wsp:hover{
+            background:#fff6c9;
+            transform:scale(1.03);
+        }
+
+        /* MODAL */
+
+        .modal{
+            display:none;
+            position:fixed;
+            inset:0;
+            background:rgba(0,0,0,.9);
+
+            justify-content:center;
+            align-items:center;
+
+            z-index:10000;
+        }
+
+        .modal img{
+            max-width:90%;
+            max-height:80%;
+            border-radius:10px;
+            border:4px solid white;
+        }
+
+        /* BOTON MUSICA */
+
+        .music-btn{
+            position:fixed;
+            bottom:25px;
+            right:25px;
+
+            width:55px;
+            height:55px;
+
+            border: 2px solid #e5c158;
+            border-radius:50%;
+            cursor:pointer;
+
+            background:
+                linear-gradient(135deg,#ffe45e,#ffc400);
+
+            z-index:999;
+            font-size:1.2rem;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        /* ANIMACIONES */
+
+        .fade{
+            opacity:0;
+            transform:translateY(30px);
+            transition:1s ease;
+        }
+
+        .show{
+            opacity:1;
+            transform:translateY(0);
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .names{
+        font-size:3rem;
+    }
+
+    header h1{
+        font-size:3rem;
+    }
+
+    .btn-open{
+        padding:16px 35px;
+        font-size:.9rem;
+    }
+
+    .carousel-wrapper {
+        gap: 8px;
+    }
+
+    .carousel-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .carousel-container {
+        max-width: 80%;
+    }
+
+    .carousel-item {
+        height: 280px;
+    }
+
+    section{
+        padding:40px 10px;
+    }
+
+    .white-card {
+        padding: 35px 20px;
+    }
+
+    /* CONTADOR RESPONSIVE */
+
+    .contador-titulo{
+        font-size:2.6rem;
+        margin-bottom:20px;
+    }
+
+    .contador-numeros{
+        gap:4px;
+        flex-wrap:nowrap;
+    }
+
+    .tiempo{
+        min-width:auto;
+    }
+
+    .tiempo span{
+        font-size:2rem;
+        letter-spacing:0;
+    }
+
+    .tiempo small{
+        font-size:.55rem;
+        letter-spacing:1px;
+        margin-top:5px;
+    }
+
+    .separador{
+        font-size:1.4rem;
+        margin-top:-8px;
+    }
+
+    .flor{
+        width:90px;
+        height:90px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="overlay" id="overlay">
+
+        <div class="overlay-content">
+
+            <p class="intro">¡Nos casamos!</p>
+
+            <h1 class="names">
+                Joan & Alexia
+            </h1>
+
+            <p class="date">
+                9 de Octubre 2026
+            </p>
+
+            <p class="frase">
+                “Dos corazones, un mismo camino”
+            </p>
+
+            <button class="btn-open" onclick="entrar()">
+                Ver invitación
+            </button>
+
+        </div>
+
+    </div>
+
+    <header>
+
+        <h1 class="fade">
+            Joan & Alexia
+        </h1>
+
+        <p class="fade">
+            09.10.2026
+        </p>
+
+    </header>
+
+    <section class="fade">
+
+        <div class="calendar-card">
+
+            <div class="calendar-header">
+                Octubre 2026
+            </div>
+
+            <div class="calendar-grid">
+
+                <div class="day-name">Lu</div>
+                <div class="day-name">Ma</div>
+                <div class="day-name">Mi</div>
+                <div class="day-name">Ju</div>
+                <div class="day-name">Vi</div>
+                <div class="day-name">Sa</div>
+                <div class="day-name">Do</div>
+
+                <div class="day"></div>
+                <div class="day"></div>
+                <div class="day"></div>
+
+                <div class="day">1</div>
+                <div class="day">2</div>
+                <div class="day">3</div>
+                <div class="day">4</div>
+
+                <div class="day">5</div>
+                <div class="day">6</div>
+                <div class="day">7</div>
+                <div class="day">8</div>
+
+                <div class="day selected-day">9</div>
+
+                <div class="day">10</div>
+                <div class="day">11</div>
+
+                <div class="day">12</div>
+                <div class="day">13</div>
+                <div class="day">14</div>
+                <div class="day">15</div>
+                <div class="day">16</div>
+                <div class="day">17</div>
+                <div class="day">18</div>
+
+                <div class="day">19</div>
+                <div class="day">20</div>
+                <div class="day">21</div>
+                <div class="day">22</div>
+                <div class="day">23</div>
+                <div class="day">24</div>
+                <div class="day">25</div>
+
+                <div class="day">26</div>
+                <div class="day">27</div>
+                <div class="day">28</div>
+                <div class="day">29</div>
+                <div class="day">30</div>
+                <div class="day">31</div>
+
+            </div>
+
+            <p style="margin-top:25px;font-weight:600;letter-spacing:2px;">
+              Conferencia  19:00 HRS
+             <br>
+             <br>
+              Fiesta  21:00 HRS
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="fade">
+
+        <div class="invitation-text white-card">
+
+            <p>
+                Hay momentos en la vida que, por sí solos, ya son especiales.
+                Pero cuando se comparten con las personas que más queremos,
+                se vuelven verdaderamente inolvidables.
+            </p>
+
+            <p style="margin-top:20px;">
+                Por eso, con mucha alegría, queremos invitarte a ser parte
+                de este día tan importante:
+                <strong>Nuestra boda</strong>.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="fade">
+
+        <div class="contador-romantico white-card">
+
+            <div class="flor flor-izq"></div>
+            <div class="flor flor-der"></div>
+
+            <p class="contador-titulo">
+                Falta...
+            </p>
+
+            <div class="contador-numeros">
+
+                <div class="tiempo">
+                    <span id="dias">0</span>
+                    <small>DÍAS</small>
+                </div>
+
+                <div class="separador">:</div>
+
+                <div class="tiempo">
+                    <span id="horas">0</span>
+                    <small>HORAS</small>
+                </div>
+
+                <div class="separador">:</div>
+
+                <div class="tiempo">
+                    <span id="minutos">0</span>
+                    <small>MINUTOS</small>
+                </div>
+
+                <div class="separador">:</div>
+
+                <div class="tiempo">
+                    <span id="segundos">0</span>
+                    <small>SEGUNDOS</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="fade">
+
+        <div class="bible-verse white-card">
+
+            <p>
+                "El amor es paciente, es bondadoso.
+                El amor no es envidioso ni jactancioso ni orgulloso.
+                Todo lo disculpa, todo lo cree, todo lo espera,
+                todo lo soporta."
+            </p>
+
+            <strong>
+                1 Corintios 13:4-7
+            </strong>
+
+        </div>
+
+    </section>
+
+    <section class="fade">
+
+        <div class="white-card">
+            <h2>
+                Nuestros Momentos
+            </h2>
+
+            <div class="carousel-wrapper">
+                <button class="carousel-btn" onclick="moverCarrusel(-1)">←</button>
+                
+                <div class="carousel-container">
+                    <div class="carousel-track" id="carouselTrack">
+                        <img src="carrusel-1.jpeg" class="carousel-item" onclick="zoom(this)">
+                        <img src="carrusel-2.jpeg" class="carousel-item" onclick="zoom(this)">
+                        <img src="carrusel-3.jpeg" class="carousel-item" onclick="zoom(this)">
+                        <img src="carrusel-4.jpeg" class="carousel-item" onclick="zoom(this)">
+                    </div>
+                </div>
+
+                <button class="carousel-btn" onclick="moverCarrusel(1)">→</button>
+            </div>
+
+            <div style="margin-top: 50px;">
+                <h2 style="margin-bottom: 20px;">Vestimenta</h2>
+                <img src="VestimentaFormal.png" onclick="zoom(this)" style="max-width: 100%; height: auto; border-radius: 20px; border: 4px solid #e5c158; cursor: pointer; transition: .4s;">
+            </div>
+        </div>
+
+    </section>
+
+    <section class="fade">
+
+        <div class="white-card">
+
+            <h3 class="names" style="font-size:3rem;">
+                Confirmación
+            </h3>
+
+            <p>
+                ¡Esperamos que puedas acompañarnos!
+            </p>
+
+            <p style="font-weight:bold;margin:15px 0;">
+                Por favor, confirma antes del 15/09/2026
+            </p>
+
+            <div class="botones-wsp">
+
+                <a href="https://wa.me/543484330508?text=Hola%20Alexia,%20confirmo!"
+                   class="btn-wsp"
+                   target="_blank">
+
+                     CONFIRMAR A ALEXIA
+
+                </a>
+
+                <a href="https://wa.me/5493541642379?text=Hola%20Joan,%20confirmo!"
+                   class="btn-wsp"
+                   target="_blank">
+
+                     CONFIRMAR A JOAN
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="modal" id="modal" onclick="cerrar()">
+
+        <img id="imgZoom" src="">
+
+    </div>
+
+    <audio id="musica" loop>
+    <source src="sjjm_S_132.mp3" type="audio/mp3">
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    🔇
+</button>
+
+    <section class="fade">
+    <div class="white-card" style="padding:50px 25px;">
+        <h2 style="margin-bottom:15px;">
+            Ubicación Salón
+        </h2>
+
+        <p style="
+            font-size:1.1rem;
+            margin-bottom:25px;
+            color:#6b5200;
+            line-height:1.7;
+        ">
+            Acompáñanos a presenciar nuestra hermosa unión
+            <br><br>
+            <strong>19:00 HS</strong>
+        </p>    
+
+        <a href="https://maps.app.goo.gl/PBmkfhu24yHLKX2B7"
+           target="_blank"
+           class="btn-wsp"
+           style="
+               display:inline-block;
+               font-size:1rem;
+               padding:18px 35px;
+           ">
+            VER UBICACIÓN SALÓN
+        </a>
+    </div>
+
+<section class="fade">
+    <div class="white-card" style="padding:50px 25px;">
+        <h2 style="margin-bottom:15px;">
+            Ubicación Fiesta
+        </h2>
+
+        <p style="
+            font-size:1.1rem;
+            margin-bottom:25px;
+            color:#6b5200;
+            line-height:1.7;
+        ">
+            Te esperamos para celebrar y compartir una noche inolvidable
+            <br><br>
+            <strong>21:00 HS</strong>
+        </p>    
+
+        <a href="https://www.google.com/maps/place/Caba%C3%B1as+%22Rinc%C3%B3n+Alpino%22/@-31.2905152,-64.4610992,17z/data=!3m1!4b1!4m9!3m8!1s0x942d7b375551053f:0xadfa2d590d1faa3e!5m2!4m1!1i2!8m2!3d-31.2905152!4d-64.4610992!16s%2Fg%2F11c7vv6gnh!18m1!1e1?entry=ttu&g_ep=EgoyMDI2MDcyNy4wIKXMDSoASAFQAw%3D%3D"
+           target="_blank"
+           class="btn-wsp"
+           style="
+               display:inline-block;
+               font-size:1rem;
+               padding:18px 35px;
+           ">
+            VER UBICACIÓN FIESTA
+        </a>
+    </div>
+</section>
+
+    <script>
+
+        const fechaEvento = new Date("Oct 9, 2026 19:00:00").getTime();
+
+        function actualizarContador(){
+
+            const ahora = new Date().getTime();
+            const distancia = fechaEvento - ahora;
+
+            if(distancia > 0){
+
+                document.getElementById("dias").innerText =
+                    Math.floor(distancia / (1000*60*60*24));
+
+                document.getElementById("horas").innerText =
+                    Math.floor((distancia % (1000*60*60*24)) / (1000*60*60));
+
+                document.getElementById("minutos").innerText =
+                    Math.floor((distancia % (1000*60*60)) / (1000*60));
+
+                document.getElementById("segundos").innerText =
+                    Math.floor((distancia % (1000*60)) / 1000);
+            }
+        }
+
+        setInterval(actualizarContador, 1000);
+
+        actualizarContador();
+
+        function entrar() {
+    const ov = document.getElementById("overlay");
+    ov.style.opacity = "0";
+
+    setTimeout(() => {
+        ov.style.visibility = "hidden";
+    }, 800);
+
+    let audio = document.getElementById("musica");
+    let musicBtn = document.getElementById("musicBtn");
+
+    // Intenta reproducir el audio al hacer clic en la portada
+    audio.play().then(() => {
+        musicBtn.innerText = "🎵"; // Si reproduce con éxito, muestra la nota musical
+    }).catch(e => {
+        console.log("Audio bloqueado por el navegador");
+        musicBtn.innerText = "🔇"; // Si el navegador bloquea el auto-play
+    });
+}
+
+function toggleMusic() {
+    let audio = document.getElementById("musica");
+    let musicBtn = document.getElementById("musicBtn");
+
+    if (audio.paused) {
+        audio.play();
+        musicBtn.innerText = "🎵"; // Icono cuando suena la música
+    } else {
+        audio.pause();
+        musicBtn.innerText = "🔇"; // Icono cuando se pausa/silencia
+    }
+}
+
+        function zoom(img){
+
+            document.getElementById("modal").style.display = "flex";
+
+            document.getElementById("imgZoom").src = img.src;
+        }
+
+        function cerrar(){
+
+            document.getElementById("modal").style.display = "none";
+        }
+
+        
+
+        /* LOGICA DEL CARRUSEL */
+        let indexActual = 0;
+        const track = document.getElementById('carouselTrack');
+        const totalImagenes = document.querySelectorAll('.carousel-item').length;
+        let intervaloCarrusel;
+
+        function actualizarPosicionCarrusel() {
+            track.style.transform = `translateX(-${indexActual * 100}%)`;
+        }
+
+        function moverCarrusel(direccion) {
+            indexActual += direccion;
+            
+            if (indexActual >= totalImagenes) {
+                indexActual = 0;
+            } else if (indexActual < 0) {
+                indexActual = totalImagenes - 1;
+            }
+            
+            actualizarPosicionCarrusel();
+            reiniciarIntervalo();
+        }
+
+        function iniciarAutoplay() {
+            intervaloCarrusel = setInterval(() => {
+                indexActual++;
+                if (indexActual >= totalImagenes) {
+                    indexActual = 0;
+                }
+                actualizarPosicionCarrusel();
+            }, 3000);
+        }
+
+        function reiniciarIntervalo() {
+            clearInterval(intervaloCarrusel);
+            iniciarAutoplay();
+        }
+
+        iniciarAutoplay();
+
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if(entry.isIntersecting){
+
+                    entry.target.classList.add("show");
+                }
+            });
+
+        }, { threshold:0.1 });
+
+        document.querySelectorAll(".fade")
+            .forEach(el => observer.observe(el));
+
+    </script>
+
+</body>
+</html>
+
